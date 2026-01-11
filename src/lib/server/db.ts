@@ -2847,7 +2847,7 @@ export async function deleteOldScans(keepDays = 30): Promise<number> {
 // =============================================================================
 
 export type AuditAction =
-	| 'create' | 'update' | 'delete' | 'start' | 'stop' | 'restart' | 'down'
+	| 'create' | 'update' | 'delete' | 'start' | 'stop' | 'restart' | 'recreate' | 'down'
 	| 'pause' | 'unpause' | 'pull' | 'push' | 'prune' | 'login'
 	| 'logout' | 'view' | 'exec' | 'connect' | 'disconnect' | 'deploy' | 'sync' | 'rename';
 

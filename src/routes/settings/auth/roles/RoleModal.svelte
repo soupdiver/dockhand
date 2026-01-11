@@ -181,6 +181,7 @@
 			{ key: 'create', label: 'Create stacks' },
 			{ key: 'start', label: 'Start stacks' },
 			{ key: 'stop', label: 'Stop stacks' },
+			{ key: 'recreate', label: 'Recreate stacks' },
 			{ key: 'remove', label: 'Remove stacks' },
 			{ key: 'edit', label: 'Edit stacks' }
 		]
@@ -230,6 +231,7 @@
 		start: Play,
 		stop: Square,
 		restart: RotateCcw,
+		recreate: RefreshCw,
 		remove: Trash2,
 		delete: Trash2,
 		exec: Terminal,

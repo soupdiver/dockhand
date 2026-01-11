@@ -1458,6 +1458,30 @@ export async function restartStack(
 }
 
 /**
+ * Recreate a stack using docker compose up --force-recreate
+ * Stops and removes containers, then recreates them from the current image
+ */
+export async function recreateStack(
+	stackName: string,
+	envId?: number | null
+): Promise<StackOperationResult> {
+	const result = await requireComposeFile(stackName, envId);
+
+	if (!result.success) {
+		// No compose file - fall back to container-based restart
+		return withContainerFallback(stackName, envId, 'restart');
+	}
+
+	return executeComposeCommand(
+		'up',
+		{ stackName, envId, forceRecreate: true },
+		result.content!,
+		result.envVars,
+		result.secretVars
+	);
+}
+
+/**
  * Down a stack using docker compose down (removes containers, keeps files)
  * For stacks without compose files, this is equivalent to stop
  */

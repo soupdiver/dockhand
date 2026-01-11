@@ -66,7 +66,7 @@ const ENTITY_OPERATIONS: Record<string, string[]> = {
 	images: ['remove'],
 	volumes: ['remove'],
 	networks: ['remove'],
-	stacks: ['start', 'stop', 'restart', 'down', 'remove']
+	stacks: ['start', 'stop', 'restart', 'recreate', 'down', 'remove']
 };
 
 // Permission mapping for entity operations

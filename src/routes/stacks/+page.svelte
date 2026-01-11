@@ -730,6 +730,28 @@
 		}
 	}
 
+	async function recreateStack(name: string) {
+		operationError = null;
+		stackActionLoading = name;
+		try {
+			const response = await fetch(appendEnvParam(`/api/stacks/${encodeURIComponent(name)}/recreate`, envId), { method: 'POST' });
+			if (!response.ok) {
+				const data = await response.json();
+				const errorMsg = data.error || 'Failed to recreate stack';
+				showErrorDialog(`Failed to recreate ${name}`, errorMsg);
+				return;
+			}
+			toast.success(`Recreated ${name}`);
+			await fetchStacks();
+		} catch (error) {
+			console.error('Failed to recreate stack:', error);
+			const errorMsg = error instanceof Error ? error.message : 'Failed to recreate stack';
+			showErrorDialog(`Failed to recreate ${name}`, errorMsg);
+		} finally {
+			stackActionLoading = null;
+		}
+	}
+
 	async function downStack(name: string) {
 		operationError = null;
 		stackActionLoading = name;
@@ -1548,6 +1570,21 @@
 									>
 										{#snippet children({ open })}
 											<RotateCcw class="w-3 h-3 {open ? 'text-amber-500' : 'text-muted-foreground hover:text-amber-500'}" />
+										{/snippet}
+									</ConfirmPopover>
+								{/if}
+								{#if $canAccess('stacks', 'recreate')}
+									<ConfirmPopover
+										open={false}
+										action="Recreate"
+										itemType="stack"
+										itemName={stack.name}
+										title="Recreate"
+										onConfirm={() => recreateStack(stack.name)}
+										onOpenChange={() => {}}
+									>
+										{#snippet children({ open })}
+											<RefreshCw class="w-3 h-3 {open ? 'text-cyan-500' : 'text-muted-foreground hover:text-cyan-500'}" />
 										{/snippet}
 									</ConfirmPopover>
 								{/if}
